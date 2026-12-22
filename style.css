@@ -109,3 +109,5 @@ input[type=password] { background: var(--bg); border: 1px solid var(--line); bor
 /* web version */
 .hint.wrap { margin-top: 0; }
 @media (hover: none) { .card .act, .person .act { opacity: 1; } }
+footer { padding: 20px; text-align: center; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+footer a { color: var(--accent); }

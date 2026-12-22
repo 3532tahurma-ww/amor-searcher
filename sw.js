@@ -7,7 +7,7 @@
 importScripts('backend.js');
 
 const PREFIX = 'amor-searcher-web-';
-const VERSION = PREFIX + 'v1';
+const VERSION = PREFIX + 'v2';
 const CORE = ['./', './index.html', './style.css', './phenotypes.js', './app.js', './manifest.json', './icon.svg'];
 const SCOPE = new URL('./', self.location).pathname;
 
