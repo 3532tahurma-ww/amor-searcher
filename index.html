@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#16121a">
+  <title>Amor Searcher</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Amor <span>Searcher</span></h1>
+    <nav>
+      <button class="tab active" data-tab="add">Ekle</button>
+      <button class="tab" data-tab="pool">Havuz</button>
+      <button class="tab" data-tab="repo">Repo</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-add">
+      <div class="search-panel">
+        <label id="drop" class="drop">
+          <input id="fileInput" type="file" accept="image/*" multiple hidden>
+          <div id="thumbs" class="thumbs"></div>
+          <span id="dropHint"></span>
+        </label>
+        <div class="controls">
+          <label>Pinterest'te ara (yeni sekmede açılır)
+            <span class="row">
+              <input id="q" type="text" list="phenoList" placeholder="ör. pink aesthetic mirror selfie">
+              <button id="dice" type="button" class="ghost dice" title="Rastgele fenotip öner">🎲</button>
+              <button id="searchBtn" type="button">Ara</button>
+            </span>
+          </label>
+          <small id="diceHint" class="hint wrap">Beğendiğin görseli kopyalayıp buraya yapıştırabilir ya da indirip sürükleyebilirsin.</small>
+          <datalist id="phenoList"></datalist>
+          <label>Hedef klasör <input id="folder" type="text" list="folderList" placeholder="ör. pembe-estetik"></label>
+          <datalist id="folderList"></datalist>
+          <button id="saveBtn" class="primary">Havuza kaydet (0)</button>
+          <p id="status" class="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-pool" hidden>
+      <div class="bar inline">
+        <button id="poolImport" class="ghost">Klasör içe aktar</button>
+        <input id="poolDir" type="file" webkitdirectory hidden>
+        <span id="poolStatus" class="status">Her alt klasör ayrı bir havuz klasörü olur (ör. bilgisayardaki pool klasörü).</span>
+      </div>
+      <div id="folders" class="chips"></div>
+      <div id="poolGrid" class="grid"></div>
+    </section>
+
+    <section id="tab-repo" hidden>
+      <div class="repo-cols">
+        <div class="panel">
+          <h2>Bağlantı <span id="repoBadge" class="badge">…</span></h2>
+          <div class="controls">
+            <label>GitHub kullanıcı <input id="rOwner" type="text" autocapitalize="off" placeholder="kullanici-adi"></label>
+            <label>Repo (private) <input id="rRepo" type="text" autocapitalize="off" placeholder="amor-data"></label>
+            <label>Branch <input id="rBranch" type="text" autocapitalize="off" value="main"></label>
+            <label>Token (Contents: Read and write) <input id="rToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+            <label>Parola (şifreleme) <input id="rPass" type="password" autocomplete="off" placeholder="boş bırakılırsa şifresiz"></label>
+            <button id="rSave" class="primary">Kaydet ve bağlan</button>
+            <button id="rForget" class="ghost">Bu tarayıcıdan bağlantıyı sil</button>
+            <p id="rStatus" class="status"></p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Kişi gönder</h2>
+          <div class="controls wide">
+            <label>Kaynak
+              <select id="pSource">
+                <option value="pool">Havuz klasörü</option>
+                <option value="manual">Elle fotoğraf seç</option>
+              </select>
+            </label>
+            <label id="pFolderWrap">Havuz klasörü <select id="pFolder"></select></label>
+            <label id="pDrop" class="drop small" hidden>
+              <input id="pFileInput" type="file" accept="image/*" multiple hidden>
+              <span>Fotoğrafları sürükle ya da tıkla</span>
+            </label>
+            <div id="pThumbs" class="thumbs order"></div>
+            <small class="hint">İlk fotoğraf profil olur · bir fotoğrafa tıklayınca başa alınır</small>
+            <label>Cinsiyet <select id="pGender"></select></label>
+            <div id="pPhen" class="phen"></div>
+            <label class="check" id="pRemoveWrap"><input id="pRemove" type="checkbox"> Gönderilen fotoğrafları havuzdan sil</label>
+            <button id="pSend" class="primary">Repoya gönder</button>
+            <p id="pStatus" class="status"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Toplu içe aktar</h2>
+        <div class="bar inline">
+          <button id="iRun">Klasör seç</button>
+          <input id="iDir" type="file" webkitdirectory hidden>
+          <span class="status">Seçilen klasörün her alt klasörü bir kişi olur (ör. Amor\characters).</span>
+        </div>
+        <p id="iStatus" class="status"></p>
+      </div>
+
+      <h2>Repodaki kişiler <span id="peopleCount" class="badge"></span></h2>
+      <div id="people" class="people"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="phenotypes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

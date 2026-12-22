@@ -1,0 +1,11 @@
+{
+  "name": "Amor Searcher",
+  "short_name": "Searcher",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#16121a",
+  "theme_color": "#16121a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
